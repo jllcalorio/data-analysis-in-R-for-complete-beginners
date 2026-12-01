@@ -46,7 +46,7 @@ bmi              <- 24.5
 
 {% include question.html header="Logicals (logical)" text="
 
-**Logicals** are either `TRUE` or `FALSE`. For example, whether a patient `has diabetes`, `is pregnan`t, or `is a smoker`.
+**Logicals** are either `TRUE` or `FALSE`. For example, whether a patient `has diabetes`, `is pregnant`, or `is a smoker`.
 
 ```r
 has_allergies <- TRUE
@@ -85,7 +85,7 @@ print(age_int + 5)   # Output: 30
 ```
 " %}
 
-{% include question.html header="Integer to character" text="
+{% include question.html header="Numeric to character" text="
 
 We can also do the reverse.
 

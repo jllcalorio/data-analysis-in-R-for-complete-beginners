@@ -13,13 +13,13 @@ In this section, you learned how to use R for real-world data analysis, focusing
 
 {% include question.html header="What You've Learned" text="
 
-- **Introduction to Data Frames** — Understanding vectors and data frames, the foundation of data manipulation in R.
-- **Reading and Loading Data** — Importing data from CSV, Excel, and other sources using `readr` and **base R**.
-- **Data Querying and Selection** — Selecting specific rows, columns, and subsets using conditions and `dplyr` verbs.
-- **Data Filtering and Transformation** — Grouping, aggregating with `summarise()`, and creating new variables with `mutate()`.
-- **Data Visualization** — Creating effective visualizations using `ggplot2` to explore and communicate insights.
-- **Statistical Analysis** — Applying `descriptive statistics`, `t-tests`, `ANOVA`, `chi-square` tests, `correlation`, and `regression` techniques.
-- **Exercises** — Hands-on practice covering visualization, `t-tests`, and `logistic regression`.
+- **[Introduction to Data Frames](data_frame.html)** — Understanding vectors and data frames, the foundation of data manipulation in R.
+- **[Reading and Loading Data](reading_data.html)** — Importing data from CSV, Excel, and other sources using `readr` and **base R**.
+- **[Data Querying and Selection](query_select.html)** — Selecting specific rows, columns, and subsets using conditions and `dplyr` verbs.
+- **[Data Filtering and Transformation](filter_transform.html)** — Grouping, aggregating with `summarise()`, and creating new variables with `mutate()`.
+- **[Data Visualization](visualization.html)** — Creating effective visualizations using `ggplot2` to explore and communicate insights.
+- **[Statistical Analysis](statistical_analysis.html)** — Applying `descriptive statistics`, `t-tests`, `ANOVA`, `chi-square` tests, `correlation`, and `regression` techniques.
+- **[Exercises](exercises.html)** — Hands-on practice covering visualization, `t-tests`, and `logistic regression`.
 " %}
 
 {% include question.html header="Learning Outcomes" text="
@@ -37,6 +37,7 @@ By the end of this module, you were able to:
 
 After mastering these foundational skills, you can continue by:
 
+- Moving on to **[Data Analysis with pondeR](../ponder/intro.html)**, the next section of this workshop, where you will run a complete statistical analysis of a clinical trial with automatic assumption checks, effect sizes, and publication-ready tables and figures.
 - Learning **Advanced Data Analysis** techniques such as multivariate regression, clustering, and time series analysis in R.
 - Exploring **Machine Learning with R** using packages like `caret`, `tidymodels`, or `xgboost`.
 - Practicing **Data Communication** using interactive dashboards with `shiny` or `flexdashboard`.

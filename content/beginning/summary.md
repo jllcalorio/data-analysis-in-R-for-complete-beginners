@@ -9,12 +9,12 @@ topics: summary, next steps
 
 {% include question.html header="Key Concepts Mastered" text="
 
-- **Variables** — storing and managing data such as patient age, height, or blood test results
-- **Data Types** — working with `characters` (names), `integers` (counts), `numerics` (measurements), and `logicals` (`TRUE`/`FALSE`)
-- **Operators** — performing calculations and comparisons for medical indicators (e.g., BMI, dosage checks)
-- **Vectors and Lists** — organizing collections like medication names or lab values
-- **String Formatting** — presenting readable reports or summaries for clinicians
-- **Control Structures** — making automated decisions (e.g., flagging abnormal lab results) and repeating routine tasks using loops and functions
+- **[Variables](variables.html)** — storing and managing data such as patient age, height, or blood test results
+- **[Data Types](datatypes.html)** — working with `characters` (names), `integers` (counts), `numerics` (measurements), and `logicals` (`TRUE`/`FALSE`)
+- **[Operators](operators.html)** — performing calculations and comparisons for medical indicators (e.g., BMI, dosage checks)
+- **[Vectors and Lists](lists.html)** — organizing collections like medication names or lab values
+- **[String Formatting](string_formatting.html)** — presenting readable reports or summaries for clinicians
+- **[Control Structures](control_structures.html)** — making automated decisions (e.g., flagging abnormal lab results) and repeating routine tasks using loops and functions
 " %}
 
 {% include question.html header="Skills You Can Now Apply" text="
@@ -30,7 +30,7 @@ With these fundamentals, you can now:
 
 {% include question.html header="What's Next?" text="
 
-You’re now ready to advance to **Intermediate R for Medical Data Analysis**, where you’ll:
+You’re now ready to advance to **[Intermediate R](../intermediate/intro.html)**, where you’ll:
 
 - Build more complex functions and automate routine reports
 - Use **packages** such as `dplyr`, `ggplot2`, and `tidyr` for data handling and visualization

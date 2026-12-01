@@ -14,7 +14,7 @@ You've completed the Intermediate R section and significantly expanded your prog
 {% include question.html header="Advanced Functions" text="
 
 - Handled parameters with default values and the `...` ellipsis for variable-length arguments
-- Used **anonymous functions** (`\\(x) ...`) and higher-order functions (`Filter`, `Map`, sappl`y)
+- Used **anonymous functions** (`\\(x) ...`) and higher-order functions (`Filter`, `Map`, `sapply`)
 - Added **comments** and **documentation** for clarity
 - Designed **clean, reusable, well-structured** functions
 " %}
@@ -80,12 +80,14 @@ You've completed the Intermediate R section and significantly expanded your prog
 
 {% include question.html header="Next Steps" text="
 
-You're ready for Data Analysis with R, where you'll apply these skills to real-world datasets using powerful packages like:
+You're ready for **[Data Analysis with R](../data%20analysis/intro.html)**, where you'll apply these skills to real-world datasets using powerful packages like:
 
 - `dplyr` — for data manipulation
 - `ggplot2` — for visualization
 - `tidyr` — for reshaping data
 - Base R statistics and `stats` package — for hypothesis testing
+
+After that, **[Data Analysis with pondeR](../ponder/intro.html)** builds on the functions and packages you now know to run a complete statistical analysis with the `pondeR` package.
 " %}
 
 # **Next Steps:**

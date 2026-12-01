@@ -197,5 +197,7 @@ R offers powerful tools for **handling, visualizing, and analyzing data**.
 
 
 Together, these packages form the foundation of data analytics in R.
+
+In the next section, **[Data Analysis with pondeR](../ponder/intro.html)**, you will build on them with the `pondeR` package, which runs and reports complete statistical analyses in a few lines of code.
 {% endcapture %}
 {% include alert.html text=text color=secondary %}

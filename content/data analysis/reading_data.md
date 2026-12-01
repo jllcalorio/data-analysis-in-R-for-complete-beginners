@@ -13,14 +13,18 @@ This section will teach you how to **load these files into R**, so you can begin
 
 CSV (Comma-Separated Values) is one of the most common formats for exporting medical data — from patient logs to laboratory results.
 
-To try the codes below, download the [patients_data.csv file here](https://github.com/jllcalorio/data-analysis-in-R-for-complete-beginners/blob/afbc275975d8507e7fba2c7aa5b8a5108ac1ec89/sample_patients.csv) and save (or move) it in your current working directory.
+The dataset for this section is **sample_patients.csv**. You can read it **directly from the internet**, or [download sample_patients.csv](https://raw.githubusercontent.com/jllcalorio/data-analysis-in-R-for-complete-beginners/main/sample_patients.csv) (right-click, **Save link as...**) and save it in your current working directory.
 
 ```r
 library(readr)
 library(dplyr)
 
-# Load clinical data
-df <- read_csv(\"patients_data.csv\")
+# Load clinical data from your working directory...
+df <- read_csv(\"sample_patients.csv\")
+
+# ...or directly from the internet
+df <- read_csv(\"https://raw.githubusercontent.com/jllcalorio/data-analysis-in-R-for-complete-beginners/main/sample_patients.csv\")
+
 print(head(df))
 ```
 
@@ -28,7 +32,7 @@ print(head(df))
 
 ```r
 df_csv <- read_csv(
-  \"patients_data.csv\",
+  \"sample_patients.csv\",
   col_names    = TRUE,             # First row as column names
   na           = c(\"N/A\", \"NULL\"), # Treat these as missing
   col_types    = cols(
@@ -98,12 +102,13 @@ Here is our data:
 
 The `<dbl>`, `<chr>`, and `<date>` just below the character names tells us the data types of the variables we are working with.
 
-- `<dbl>` indicates double, e.g., `class(66)`
-- `<chr>` indicates character (string)
-- `<date>` indicates double (date)
-- `<int>` indicates integer (date), e.g., `class(66L)`
+- `<dbl>` means double: a number that can have decimals (R's `numeric`), e.g., `class(66)`
+- `<chr>` means character (text)
+- `<date>` means a calendar date
+- `<int>` means integer (a whole number), e.g., `class(66L)`
+- `<fct>` means factor (a categorical variable with fixed levels)
 
-The result is of class `tibble`, which is a modern, optimized reimagining of the traditional data frame (`data.frame`) in R. Here, the data types are determined using `typeof()` instead of `class()` which are synonymous.
+The result is of class `tibble`, which is a modern, optimized reimagining of the traditional data frame (`data.frame`) in R. A tibble shows a short abbreviation of each column's data type under the column name.
 " %}
 
 {% include question.html header="Handling Missing Data" text="
@@ -179,7 +184,7 @@ print(df_with_missing, n = 30)
 
 ```r
 df_dropped <- na.omit(df_with_missing)
-dim(df_dropeed)                            # 88 7
+dim(df_dropped)                            # 88 7
 ```
 
 Since we have 12 missing values in the `df_with_missing` data frame, removing them results to a reduced 88-row data frame.
@@ -213,7 +218,7 @@ cat(sprintf(\"After filling NAs:  %d rows\n\", nrow(df_filled)))        # After 
 
 - **readr and base R** allow you to easily load, explore, and **clean real-world medical data** from CSV, Excel, JSON, or databases.
 - **Missing data** is common in healthcare datasets — learn to handle it responsibly through **filling, dropping, or flagging**.
-**- CSV remains the most widely used format** for clinical and research data exchange.
+- **CSV remains the most widely used format** for clinical and research data exchange.
 - Understanding how to **properly import and clean data** is the first step in medical data analysis.
 {% endcapture %}
 {% include alert.html text=text color=secondary %}

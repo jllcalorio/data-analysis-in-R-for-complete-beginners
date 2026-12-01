@@ -16,7 +16,7 @@ topics: exercises
 name         <- \"Dr. Maria Santos\"
 age          <- 35
 department   <- \"Pediatrics\"
-current_year <- 2026
+current_year <- 2027
 
 birth_year <- current_year - age
 intro <- sprintf(\"Hi! I'm %s, a %d-year-old physician from the %s department, born in %d.\",

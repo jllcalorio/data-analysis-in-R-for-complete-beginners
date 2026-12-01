@@ -9,6 +9,9 @@ topics: filtering, transformation, dplyr, mutate
 
 In medical data analysis, we often group data (e.g., by hospital department or diagnosis), compute summary statistics (e.g., average glucose by group), and create derived variables such as BMI or risk categories.
 
+{% capture text %}{% include patients_setup.md %}{% endcapture %}
+{% include question.html header="Setup for this page" text=text %}
+
 {% include question.html header="Grouping and Aggregation" text="
 
 **Basic `group_by()` operations**

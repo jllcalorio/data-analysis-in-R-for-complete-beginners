@@ -7,6 +7,9 @@ topics: statistics, t-test, ANOVA, chi-square, correlation, regression
 
 **Statistical analysis** is at the heart of **medical research and clinical decision-making**. It allows us to determine whether observed patterns in patient data are due to chance or represent meaningful differences or associations.
 
+{% capture text %}{% include patients_setup.md %}{% endcapture %}
+{% include question.html header="Setup for this page" text=text %}
+
 {% include question.html header="Descriptive Statistics" text="
 
 Descriptive statistics **summarize your dataset** and provide the foundation for deeper analysis.
@@ -113,9 +116,9 @@ P-value:       0.0000
 
 💡 **Clinical meaning:** A significant p-value (< 0.05) suggests that your patient group's glucose levels are not within normal limits.
 
-# **Two-sample t-test**
+# **Two-sample (Welch's) t-test**
 
-Compare blood pressure between diabetic and hypertensive patients.
+Compare blood pressure between diabetic and hypertensive patients. By default, `t.test()` runs **Welch's** t-test, which does not assume that the two groups have equal variances.
 
 ```r
 bp_diabetic     <- df$Blood_Pressure[df$Diagnosis == \"Diabetes\"]
@@ -158,7 +161,7 @@ cat(sprintf(\"P-value:     %.4f\n\", result$p.value))
 **Output**
 
 ```r
-=== Paired t-test ===
+=== Paired T-Test ===
 Mean before: 139.30
 Mean after:  135.05
 P-value:     0.0328
@@ -203,7 +206,7 @@ if (p_value < 0.05) {
 ```
 A p-value threshold of 0.05 is the conventional standard. Going above (e.g., 0.10) increases the risk of:
 
-- **Type I errors **— falsely rejecting a true null hypothesis
+- **Type I errors** — falsely rejecting a true null hypothesis
 - Results that are **less likely to replicate** in future studies
 - Conclusions that **reviewers may view as tentative or inconclusive**
 " %}
@@ -313,7 +316,7 @@ Slope: -0.34, R²: 0.026, P-value: 0.1125
 
 {% include question.html header="Logistic Regression" text="
 
-**Predict presence of high blood pressure (Yes/No) using Age.**
+**Predict presence of high blood pressure (Yes/No) using Age and Glucose.**
 
 Load packages
 
@@ -379,3 +382,10 @@ Predicted  0  1
 Together, these tools form the **backbone of clinical research and evidence-based medicine** — helping transform raw data into actionable insights.
 {% endcapture %}
 {% include alert.html text=text color=secondary %}
+
+{% capture text %}
+**Coming up: Data Analysis with pondeR**
+
+On this page, **you** had to check the assumptions, pick each test, and format the output. In the **[Data Analysis with pondeR](../ponder/intro.html)** section, one function does all of that: it checks the assumptions, chooses the right test, adds effect sizes and post hoc comparisons, and produces publication-ready tables and figures. You will also learn the tests not covered here, such as Welch's ANOVA, repeated measures ANOVA, the non-parametric tests, Fisher's exact test, and McNemar's test.
+{% endcapture %}
+{% include alert.html text=text color=info %}

@@ -5,6 +5,11 @@ title: Exercises with Solutions
 topics: exercises
 ---
 
+Practice what you learned in this section. Try each exercise first, then click **View Solution**.
+
+{% capture text %}{% include patients_setup.md %}{% endcapture %}
+{% include question.html header="Setup for this page" text=text %}
+
 {% include question.html header="Exercise 1: Data Visualization" text="
 
 **Goal:** Visualize the relationship between Age and Blood Pressure using a scatter plot.

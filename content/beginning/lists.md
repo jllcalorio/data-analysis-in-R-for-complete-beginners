@@ -9,7 +9,7 @@ In R, we use **Vectors** for collections of the same type (like a list of ages) 
 
 {% include question.html header="Creating Vectors and Lists" text="
 
-Vectors are created using `c() `(combine).
+Vectors are created using `c()` (combine).
 
 ```r
 # Vector of patient names
@@ -22,7 +22,6 @@ bp_readings <- c(120, 130, 110, 140)
 bp_readings                            # 120 130 110 140
 
 # Lists can store mixed data types
-# Print
 patient_info <- list(\"John Doe\", 45, 72.5, TRUE)
 # Print
 patient_info

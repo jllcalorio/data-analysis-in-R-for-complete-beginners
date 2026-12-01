@@ -1,9 +1,9 @@
 ---
-nav_order: 5
+nav_order: 6
 title: Wrap-up
 ---
 
-# **Your R Journey Ends Here**
+# **The Workshop Ends Here, but Your R Journey Continues**
 
 ## 🥳 **Congratulations on Your Achievement** 🎊
 
@@ -37,8 +37,17 @@ You started with nothing more than curiosity, and now you can:
 - Extract specific information from large datasets with confidence
 - Filter and query data with `filter()`, `select()`, and `mutate()` to find exactly what you're looking for
 - Create meaningful visualizations using `ggplot2` that tell compelling stories with your data
-- Perform statistical analyses including **t-tests**, **ANOVA**, **chi-square tests**, and **logistic regression**
+- Perform your first statistical tests in base R, including **t-tests**, **ANOVA**, **chi-square tests**, and **logistic regression**
 - Transform raw numbers into actionable insights
+
+**Analyze Data Like a Biostatistician (with pondeR)**
+
+- Build a publication-ready **Table 1** with `run_summarytable()`
+- **Check assumptions** (normality, equal variances, sphericity) and let `run_diff()` choose the right test
+- Compare groups with **t-tests**, **ANOVA**, **repeated measures ANOVA**, and their **non-parametric** alternatives
+- Test associations with **chi-square**, **Fisher's exact**, and **McNemar's** tests, and with **correlation**
+- Fit **linear** and **logistic regression** models and draw a **forest plot** of odds ratios
+- Report **effect sizes** and **confidence intervals**, and export tables and figures for your papers
 " %}
 
 
@@ -79,7 +88,7 @@ You're no longer just a consumer of technology — you're a creator. You can:
 
 Your experience today helps us improve future workshops for students and beginners just like you were this morning. Please take 3-5 minutes to share your thoughts:
 
-📝 Workshop Feedback Form: [bit.ly/crd_rworkshop](bit.ly/crd_rworkshop)
+📝 Workshop Feedback Form: [bit.ly/crd_rworkshop](https://bit.ly/crd_rworkshop)
 
 Your honest feedback about:
 
@@ -134,6 +143,7 @@ helps us create better learning experiences for everyone.
 
 - [R for Data Science (2nd ed.)](https://r4ds.hadley.nz/) by Hadley Wickham — free online
 - [Swirl](https://swirlstats.com/) — learn R interactively inside RStudio
+- [pondeR reference pages](https://jllcalorio.github.io/pondeR/reference/) — every pondeR function, with examples
 - [RStudio Education](https://education.rstudio.com/) — curated resources for all levels
 - Kaggle Learn (especially for data science with R)
 " %}
@@ -160,7 +170,7 @@ helps us create better learning experiences for everyone.
 You've earned this recognition through your dedication, curiosity, and hard work today. Your certificate acknowledges that you have successfully completed:
 
 - **Data Analysis in R Workshop**
-- **Skills Demonstrated:** Variable manipulation, data type conversion, control structures, function creation, package usage, data analysis with `dplyr`, statistical testing, and data visualization with `ggplot2`
+- **Skills Demonstrated:** Variable manipulation, data type conversion, control structures, function creation, package usage, data analysis with `dplyr`, data visualization with `ggplot2`, and statistical analysis with `pondeR`
 
 *[Certificate will be distributed via email within 7 days]*
 " %}
@@ -183,7 +193,7 @@ don't let today be the end of your R story — let it be the beginning. We belie
 **Questions? Need help? Don't hesitate to reach out:**
 
 - **Workshop instructor email:** jllcalorio@gmail.com
-- **Follow-up Q&A session:** Sometime in 2026, and really, I'm just at the 8th Floor, College of Medicine Bldg.
+- **Follow-up Q&A session:** To be announced after the workshop, and really, I'm just at the 8th Floor, College of Medicine Bldg.
 " %}
 
 **Thank you** for your enthusiasm, your questions, your willingness to try new things, and for making this workshop engaging and rewarding for everyone involved.

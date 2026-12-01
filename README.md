@@ -1,4 +1,4 @@
-# **DMSFI-CRD R Workshop - Sometime in 2026**
+# **DMSFI-CRD R Workshop - 2027**
 
 Welcome to my comprehensive R programming workshop! This intensive learning experience is designed to take you from complete beginner to confident R programmer with practical data analysis skills.
 
@@ -6,35 +6,45 @@ View this material online via [https://jllcalorio.github.io/data-analysis-in-R-f
 
 # Workshop Overview
 
-R has become one of the most widely used programming languages for statistics, data science, and research, enabling analysts and scientists to transform complex datasets into meaningful insights. This workshop provides a structured, hands-on introduction to the fundamentals of R programming and their application to real-world data analysis. We will focus on building a strong foundation, from understanding basic R concepts and data structures to performing essential data manipulation, visualization, and exploratory analyses.
+R has become one of the most widely used programming languages for statistics, data science, and research, enabling analysts and scientists to transform complex datasets into meaningful insights. This workshop provides a structured, hands-on introduction to the fundamentals of R programming and their application to real-world data analysis. We start from basic R concepts and data structures, move on to data manipulation and visualization, and finish with a complete statistical analysis of a clinical trial using the [pondeR](https://github.com/jllcalorio/pondeR) package.
 
+The workshop has four parts:
+
+| Part | Topics |
+|:--|:--|
+| **Beginning R** | Variables, data types, operators, vectors and lists, string formatting, control structures |
+| **Intermediate R** | Writing functions, packages, errors and exception handling |
+| **Data Analysis with R** | Data frames, reading data, querying, filtering and transforming with `dplyr`, visualization with `ggplot2`, first statistical tests in base R |
+| **Data Analysis with pondeR** | Table 1, checking assumptions, t-tests, paired tests, one-way and Welch's ANOVA, repeated measures and mixed ANOVA, non-parametric tests, chi-square, Fisher's exact and McNemar's tests, correlation, linear and logistic regression, exporting tables and figures |
 
 # Duration & Format
 
 - **Duration:** 3-day intensive workshop
-- **Format:** Hands-on learning with practical exercises
-- **Schedule:** Sometime in 2026
+- **Format:** Hands-on learning with practical exercises (solutions are hidden behind a **View Solution** button)
+- **Schedule:** 2027 (exact dates to be announced)
 - **Delivery:** Interactive sessions with live coding demonstrations
 
 # Learning Objectives
 
 By the end of this workshop, participants will be able to:
 
-# Technical Skills
+## Technical Skills
 
 - Master R Fundamentals: Understand variables, data types, vectors, factors, and basic programming concepts in R
 - Write Reusable Code: Create custom functions and organize analyses using scripts and packages
 - Work with Data Effectively: Import, clean, transform, and manage datasets using R
+- Choose the Right Test: Check assumptions (normality, equal variances, sphericity) and choose between parametric and non-parametric tests
 - Perform Data Analysis: Apply descriptive and inferential statistical methods to real-world data
 - Create Data Visualizations: Generate informative and publication-ready graphs using R
 - Debug and Troubleshoot: Identify and resolve common coding and data-related issues
 
-# Practical Applications
+## Practical Applications
 
 - Import and export data from various file formats (CSV, Excel, text files)
 - Filter, summarize, and transform datasets to extract meaningful insights
-- Perform statistical analyses such as t-tests, ANOVA, chi-square tests, correlation analyses, and logistic regression
-- Create professional-quality data visualizations and reports
+- Build a "Table 1" of participant characteristics for a research paper
+- Perform statistical analyses such as t-tests, ANOVA (one-way, Welch's, repeated measures), non-parametric tests, chi-square tests, correlation, and linear and logistic regression
+- Report effect sizes and confidence intervals, and create professional-quality tables and figures
 - Build a strong foundation for advanced applications in data science, machine learning, and research analytics
 
 # Target Audience
@@ -68,7 +78,7 @@ This workshop is designed for:
 - Confidently write basic to intermediate R scripts
 - Understand and apply fundamental programming concepts in R
 - Import, clean, and manipulate datasets
-- Perform basic statistical analyses
+- Choose, run, and interpret common statistical tests
 - Create clear and effective data visualizations
 - Debug common programming and data analysis errors independently
 
@@ -86,7 +96,7 @@ By workshop completion, participants will have:
 
 - A collection of reusable R scripts and functions
 - Several completed data analysis exercises and mini-projects
-- Experience working with real-world datasets
+- A complete statistical analysis of a (simulated) clinical trial, from Table 1 to a forest plot
 - A solid foundation for continued learning in R and data science
 
 # Workshop Structure
@@ -95,26 +105,24 @@ By workshop completion, participants will have:
 
 - Installing and setting up R and RStudio
 - Introduction to the R environment
-- Variables, data types, vectors, and basic operations
-- Basic programming concepts and workflow
+- Variables, data types, vectors, lists, and basic operations
+- Basic programming concepts: `if` statements, loops, and functions
 
-## Day 2: Data Wrangling and Programming
+## Day 2: Programming and Data Wrangling
 
+- Writing functions, using packages, and handling errors
 - Working with data frames and tidy data principles
-- Data manipulation using dplyr
-- Writing functions and using control structures
-- Importing and exporting datasets
-- Hands-on exercises with real-world datasets
+- Importing data, and querying, filtering, and transforming it with `dplyr`
+- Data visualization using `ggplot2`
 
-## Day 3: Data Analysis and Visualization
+## Day 3: Statistical Analysis
 
-- Exploratory data analysis
-- Statistical testing and interpretation
-- Data visualization using ggplot2
-- Reproducible reporting and best practices
-- Capstone data analysis project and presentation
+- First statistical tests in base R
+- Data Analysis with pondeR: descriptive statistics, assumption checks, group comparisons, associations, and regression
+- Reproducible reporting: exporting tables and figures
+- Capstone exercises and wrap-up
 
-# What You’ll Take Away
+# What You'll Take Away
 
 ## Skills Portfolio
 
@@ -138,7 +146,7 @@ Participants who complete all workshop activities will receive a certificate rec
 
 Ready to begin your R journey? Let's explore the fundamentals of R programming and discover how data can be transformed into meaningful insights.
 
-**Important:** Please install the required software before the workshop. Installation guidance will also be provided during the first session.
+**Important:** Please install the required software **before** the workshop. Installation guidance will also be provided during the first session.
 
 **Let's install R in your computer!**
 
@@ -146,10 +154,37 @@ Ready to begin your R journey? Let's explore the fundamentals of R programming a
 
 2. **Install RStudio.** Download RStudio Desktop from: [https://posit.co/download/rstudio-desktop/](https://posit.co/download/rstudio-desktop/). RStudio provides an integrated development environment (IDE) that makes writing, running, and managing R code much easier.
 
-3. **Verify Installation.** Open RStudio and run the following command in the Console. If the message appears successfully, your installation is complete.
+3. **Install the workshop packages.** Open RStudio and run the following in the Console. This can take 10 to 20 minutes, so please do it with a good internet connection.
 
-`print("Hello, R!")`
+    ```r
+    install.packages(c("tidyverse", "readxl", "reshape2", "patchwork", "pak"))
+    pak::pak("jllcalorio/pondeR")
+    ```
 
-4. **You're Ready!.** You now have everything needed to start learning R and performing data analysis.
+4. **Verify Installation.** Run the following command in the Console. If the message appears without errors, your installation is complete.
 
-*This workshop is brought to you by the Senior Statistician form the Center for Research and Development. The center is committed to providing quality technical education and fostering innovation in data science and programming.*
+    ```r
+    library(tidyverse)
+    library(pondeR)
+    print("Hello, R!")
+    ```
+
+5. **You're Ready!** You now have everything needed to start learning R and performing data analysis.
+
+# Repository Layout
+
+| Path | Contents |
+|:--|:--|
+| `content/beginning/`, `content/intermediate/`, `content/data analysis/`, `content/ponder/` | The lesson pages of the four parts |
+| `content/intro.md`, `content/wrap_up.md` | The workshop introduction and wrap-up |
+| `sample_patients.csv` | Data for **Data Analysis with R** |
+| `data/hypertension_trial.csv` | Simulated trial data for **Data Analysis with pondeR** |
+| `data/make_hypertension_trial.R` | The script that simulates the trial data (run it from the repository root to recreate the CSV) |
+| `images/`, `images/ponder/` | Figures and tables shown on the pages |
+| `scripts/make_ponder_images.R` | Recreates every image in `images/ponder/` after pondeR changes. With the repository folder as the working directory, run `source("scripts/make_ponder_images.R")` |
+| `scripts/run_ponder_pages.R` | Runs all R code on the pondeR pages, reports errors, and saves the printed output to `ponder_page_outputs.txt`, so you can see which outputs on the pages need updating. Run it with `source("scripts/run_ponder_pages.R")` |
+| `_includes/ponder_setup.md`, `_includes/patients_setup.md` | The "Setup for this page" code shared by many pages |
+
+The site is built with Jekyll from the [Learn-Static lesson template](https://github.com/learn-static/lesson-template). To preview it locally, run `bundle exec jekyll serve`.
+
+*This workshop is brought to you by the Senior Statistician from the Center for Research and Development. The center is committed to providing quality technical education and fostering innovation in data science and programming.*

@@ -7,6 +7,9 @@ topics: ggplot2, visualization
 
 **Visualizations help reveal patterns** in clinical data — such as **disease prevalence, lab result distributions, and relationships between vital signs** — and effectively communicate findings to support medical decisions or publications.
 
+{% capture text %}{% include patients_setup.md glucose_category=true %}{% endcapture %}
+{% include question.html header="Setup for this page" text=text %}
+
 {% include question.html header="Basic Plotting with ggplot2" text="
 
 **Load package and set default theme**
@@ -65,7 +68,7 @@ ggplot(df, aes(x = Glucose)) +
 
 {% include question.html header="Box plot — Glucose by Diagnosis" text="
 
-💡 *Use case:* Compare glucose variability across different conditions (e.g., Diabetes, Hypertension, Normal).
+💡 *Use case:* Compare glucose variability across the diagnosis groups (Diabetes, Healthy, Hypertension).
 
 ```r
 ggplot(df, aes(x = Diagnosis, y = Glucose, fill = Diagnosis)) +
@@ -98,7 +101,7 @@ ggplot(df, aes(x = Diagnosis, y = Glucose, fill = Diagnosis)) +
 ```
 " %}
 
-{% include figure.html img="boxplot_glucose_dist.png" alt="distribution of fasting glucose levels" caption="" width="100%" %}
+{% include figure.html img="boxplot_glucose_dist.png" alt="box plot of glucose by diagnosis" caption="" width="100%" %}
 
 {% include question.html header="Advanced Plotting with ggplot2" text="
 Here, we'll produce the following plots:
@@ -197,7 +200,7 @@ ggplot(
 ```
 " %}
 
-{% include figure.html img="scatter_plot.png" alt="scatterp lot between age and glucose" caption="" width="100%" %}
+{% include figure.html img="scatter_plot.png" alt="scatter plot between age and glucose" caption="" width="100%" %}
 
 {% include question.html header="Density plot" text="
 
@@ -229,7 +232,7 @@ ggplot(
 
 {% include question.html header="Violin plot" text="
 
-💡 *Use case:* Examine BMI variation among diagnostic categories.
+💡 *Use case:* Examine blood pressure variation among diagnostic categories.
 
 ```r
 ggplot(
@@ -268,7 +271,7 @@ ggplot(
 ```
 " %}
 
-{% include figure.html img="violin_plot.png" alt="violiin plot of blood pressure distribution by diagnosis" caption="" width="100%" %}
+{% include figure.html img="violin_plot.png" alt="violin plot of blood pressure distribution by diagnosis" caption="" width="100%" %}
 
 {% include question.html header="Count/bar plot" text="
 

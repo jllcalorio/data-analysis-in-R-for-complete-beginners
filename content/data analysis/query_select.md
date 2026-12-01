@@ -9,6 +9,9 @@ When analyzing clinical or research data, we often need to filter patients, extr
 
 This section teaches you how to efficiently query and select relevant medical data using `dplyr`.
 
+{% capture text %}{% include patients_setup.md %}{% endcapture %}
+{% include question.html header="Setup for this page" text=text %}
+
 {% include question.html header="Selecting Columns" text="
 
 **Single column selection**
@@ -23,6 +26,7 @@ cat(\"Names (data frame):\", class(names_col), \"\n\")
 
 # As a vector
 names_vec <- df$Name
+print(names_vec)
 ```
 
 ```r
@@ -74,7 +78,6 @@ numeric_columns <- df |> select(where(is.numeric))
 cat(\"Numeric columns:\", paste(names(numeric_columns), collapse = \", \"), \"\n\")
 print(numeric_columns)
 ```
-" %}
 
 Output:
 
@@ -95,6 +98,7 @@ Output:
 # ℹ 90 more rows
 # ℹ Use `print(n = ...)` to see more rows
 ```
+" %}
 
 {% include question.html header="Selecting Rows" text="
 
@@ -216,7 +220,7 @@ Elderly diabetics:
 8         98 Patient_98    71 Diabetes             106      79 2025-11-10
 ```
 
-Early diabetics:
+Young healthy individuals:
 
 ```r
 # A tibble: 9 × 7
@@ -299,7 +303,7 @@ Recent admissions:
 
 **Using `%in%` for multiple values**
 
-💡 *Use case:* Selecting patients with comorbidities.
+💡 *Use case:* Selecting patients who have either of two conditions.
 
 ```r
 target_conditions <- df |> filter(Diagnosis %in% c(\"Diabetes\", \"Hypertension\"))

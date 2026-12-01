@@ -17,7 +17,7 @@ Write a simple script (bmi_calculator.R) that computes Body Mass Index (BMI) and
     - Takes `weight` (in kilograms) and `height` (in meters)
     - Returns the BMI value
 2. Create another function `interpret_bmi(bmi)` that:
-    - Returns \"`Underweight`\", \"`Normal weight`\", \"Overw`e`ight\", or \"`Obese`\" depending on the BMI
+    - Returns \"`Underweight`\", \"`Normal weight`\", \"`Overweight`\", or \"`Obese`\" depending on the BMI
 3. In the main script (`main.R`), ask the user for their weight and height, then print their BMI and category.
 
 " solution="
@@ -71,7 +71,7 @@ Create a function that calculates a child's **drug dosage** based on weight (e.g
 
 1. The safe dose for Paracetamol is **10–15 mg/kg per dose**.
 2. Create a script (`dosage_calculator.R`) with:
-    - Function calculate_dosage(`weight`, `dose_mg_per_kg`)
+    - Function `calculate_dosage(weight, dose_mg_per_kg)`
     - Function `recommend_range(weight)` that prints the safe dosage range (`10–15 mg/kg`)
 3. Test with a few sample inputs.
 

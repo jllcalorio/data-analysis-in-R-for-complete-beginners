@@ -12,21 +12,15 @@ Welcome to this beginner-friendly workshop designed especially for medical stude
 R has become one of the most widely used languages in healthcare research and medical informatics. From analyzing patient data and visualizing disease trends to supporting AI-based diagnostics, R is transforming how health professionals handle data.
 
 This workshop provides a **hands-on, structured approach to learning R fundamentals and applying them to real-world medical and research datasets**.
-" %}
 
-{% include question.html header="Workshop Overview" text="
-
-R has become one of the most widely used languages in healthcare research and medical informatics. From analyzing patient data and visualizing disease trends to supporting AI-based diagnostics, R is transforming how health professionals handle data.
-
-This workshop provides a hands-on, structured approach to learning R fundamentals and applying them to real-world medical and research datasets.
+It ends with a complete statistical analysis of a (simulated) clinical trial using **pondeR**, an R package that checks assumptions, chooses the right test, and produces publication-ready tables and figures.
 " %}
 
 {% include question.html header="Duration & Format" text="
 
-
 - **Duration:** 3-day intensive workshop
 - **Format:** Hands-on learning with practical exercises
-- **Schedule:** Sometime in 2026
+- **Schedule:** 2027 (exact dates to be announced)
 - **Delivery:** Interactive sessions with live coding demonstrations
 " %}
 
@@ -41,7 +35,9 @@ By the end of this workshop, participants will be able to:
 - **Handle Data Effectively:** Organize and manage patient or laboratory data using R's built-in structures
 - **Perform Data Analysis:** Use dplyr to explore health-related datasets and compute descriptive statistics
 - **Create Visualizations:** Generate charts for patient outcomes, clinical trials, or epidemiological trends
-- **Perform Common statistical tests:** Apply tests such as t-test, ANOVA, chi-square, and logistic regression tests to biomedical datasets
+- **Check Assumptions and Choose the Right Test:** Assess normality and equal variances, and pick between parametric and non-parametric tests
+- **Perform Common Statistical Tests:** Apply t-tests, ANOVA (one-way, Welch's, and repeated measures), non-parametric tests, chi-square tests, correlation, and linear and logistic regression to biomedical datasets
+- **Report Results Professionally:** Produce publication-ready tables and figures with effect sizes and confidence intervals using `pondeR`
 - **Build a Foundation:** Prepare for advanced applications like biostatistics, machine learning, and clinical decision support
 " %}
 
@@ -49,8 +45,10 @@ By the end of this workshop, participants will be able to:
 
 - **Read and process data** from various file formats
 - **Filter and query datasets** to extract meaningful insights
-- **Perform statistical tests** (`t-tests`, `ANOVA`, `chi-square`, `logistic regression`)
-- Create professional **data visualizations**
+- **Build a \"Table 1\"** of patient characteristics for a research paper
+- **Compare groups** with `t-tests`, `ANOVA`, `repeated measures ANOVA`, and their non-parametric alternatives
+- **Test associations** with `chi-square`, `Fisher's exact`, `correlation`, and `linear` and `logistic regression`
+- Create professional **data visualizations** and export them for reports
 - **Build a foundation** for advanced R applications
 " %}
 
@@ -125,25 +123,25 @@ By workshop completion, you'll have created:
 
 {% include question.html header="Day 1: Foundation Building" text="
 
-- R basics and development environment setup
-- Variables, data types, and basic operations
-- Introduction to programming logic
+- R and RStudio setup
+- **[Beginning R](beginning/intro.html):** variables, data types, operators, vectors and lists, string formatting
+- Introduction to programming logic: `if` statements, loops, and functions
 " %}
 
 
-{% include question.html header="Day 2: Building Complexity" text="
+{% include question.html header="Day 2: Building Complexity and Working with Data" text="
 
-- Control structures and functions
-- Working with packages and handling errors
-- Hands-on practice with increasingly complex problems
+- **[Intermediate R](intermediate/intro.html):** writing functions, using packages, and handling errors
+- **[Data Analysis with R](data%20analysis/intro.html):** data frames, reading data, querying, filtering and transforming with `dplyr`
+- Data visualization with `ggplot2`
 " %}
 
 
-{% include question.html header="Day 3: Real-World Application" text="
+{% include question.html header="Day 3: Statistical Analysis" text="
 
-- Data analysis with `dplyr`
-- Statistical analysis and visualization
-- Capstone project and wrap-up
+- Your first statistical tests in base R (**[Statistical Analysis](data%20analysis/statistical_analysis.html)** in Data Analysis with R)
+- **[Data Analysis with pondeR](ponder/intro.html):** a complete analysis of a clinical trial, from Table 1 to regression models
+- Capstone exercises and wrap-up
 " %}
 
 ---
@@ -183,7 +181,7 @@ Participants who complete all workshop activities will receive a Certificate of 
 - **Vector** – An ordered collection of values of the same type (e.g., `c(10, 20, 30)`).
 - **List** – A flexible collection that can hold elements of different types.
 - **Function** – A reusable block of code that performs a specific task.
-- **Package** – A collection of pre-written R functions and tools (e.g., `dplyr`, `gtsummary`, `ggplot2`).
+- **Package** – A collection of pre-written R functions and tools (e.g., `dplyr`, `ggplot2`, `pondeR`).
 - **Data Frame** – R's version of a spreadsheet or database table. It organizes data into rows and columns, making it easy to store, manipulate, analyze, and visualize datasets.
 - **Control Structures** – Logical structures that determine the order in which code executes, such as loops (`for`, `while`) and conditionals (`if`, `else`).
 " %}
@@ -250,9 +248,8 @@ Participants who complete all workshop activities will receive a Certificate of 
 - **Interquartile Range (IQR)** – Difference between the 75th and 25th percentiles.
 - **Quartiles** – Values that divide data into four equal parts.
 - **Summary Statistics** – A collection of descriptive measures used to characterize a dataset.
+- **Table 1** – The table at the start of most clinical papers that summarizes the participants' characteristics, usually by group.
 " %}
-
-### 🔹 **Inferential Measures**
 
 {% include question.html header="VI. Hypothesis Testing" text="
 
@@ -263,6 +260,20 @@ Participants who complete all workshop activities will receive a Certificate of 
 - **Type I Error** – Incorrectly rejecting a true null hypothesis (false positive).
 - **Type II Error** – Failing to reject a false null hypothesis (false negative).
 - **Statistical Significance** – Evidence that an observed result is unlikely to have occurred by chance alone.
+- **Effect Size** – How **big** a difference or association is (e.g., Cohen's d, eta-squared, Cramér's V), as opposed to whether it is statistically significant.
+- **Confidence Interval (CI)** – A range of plausible values for the true effect; a 95% CI is the most common.
+- **Multiple Testing Correction** – Adjusting p-values when many tests are run, to limit false positives (e.g., Bonferroni, Benjamini-Hochberg).
+" %}
+
+{% include question.html header="VI-b. Assumptions of Statistical Tests" text="
+
+- **Assumption** – A condition that the data must meet for a test's p-value to be trustworthy.
+- **Independence** – Each observation is unrelated to the others; it comes from the study design.
+- **Normality** – Values (or residuals) follow a bell-shaped distribution. Checked with histograms, Q-Q plots, and the **Shapiro-Wilk** or **Lilliefors** tests.
+- **Homogeneity of Variance** – Groups have a similar spread. Checked with **Levene's test**.
+- **Sphericity** – In repeated measures, the differences between all pairs of time points have similar variance. Checked with **Mauchly's test**; corrected with **Greenhouse-Geisser**.
+- **Parametric Test** – A test that assumes a particular distribution (usually normal), e.g., the t-test and ANOVA.
+- **Non-parametric Test** – A test based on ranks that does not assume normality, e.g., the Mann-Whitney U and Kruskal-Wallis tests.
 " %}
 
 {% include question.html header="VII. Common Statistical Tests" text="
@@ -270,19 +281,31 @@ Participants who complete all workshop activities will receive a Certificate of 
 - **t-test** – Compares means between groups.
 
     - **One-sample t-test:** compares sample mean to a known population mean.
-    - **Independent (two-sample) t-test:** compares means of two independent groups.
+    - **Independent (two-sample) t-test:** compares means of two independent groups. **Student's** version assumes equal variances; **Welch's** version does not.
     - **Paired t-test:** compares means of the same group before and after a treatment.
 
 - **ANOVA (Analysis of Variance)** – Tests differences among means of three or more groups.
 
     - **One-way ANOVA:** compares one factor across multiple groups.
+    - **Welch's ANOVA:** one-way ANOVA that does not assume equal variances.
     - **Two-way ANOVA:** examines the effect of two factors simultaneously.
-    - **Post-hoc tests:** pairwise comparisons following a significant ANOVA result.
+    - **Repeated Measures ANOVA:** compares three or more measurements on the same subjects.
+    - **Mixed ANOVA:** combines a between-subjects factor (e.g., treatment arm) with a within-subjects factor (e.g., time).
+    - **Post-hoc tests:** pairwise comparisons following a significant ANOVA result (e.g., Tukey HSD, Games-Howell).
+
+- **Non-parametric Tests** – Rank-based alternatives used when normality is not met.
+
+    - **Mann-Whitney U test:** alternative to the independent t-test.
+    - **Wilcoxon signed-rank test:** alternative to the paired t-test.
+    - **Kruskal-Wallis test:** alternative to one-way ANOVA (post hoc: Dunn's test).
+    - **Friedman test:** alternative to repeated measures ANOVA.
 
 - **Chi-Square Test** – Tests relationships between categorical variables.
 
     - **Test of Independence:** determines if two categorical variables are related.
     - **Goodness of Fit:** checks if observed data match expected distributions.
+    - **Fisher's Exact Test:** used instead of chi-square when expected counts are small (below 5).
+    - **McNemar's Test:** for paired categorical data (the same subjects classified twice).
 " %}
 
 {% include question.html header="VIII. Correlation and Regression" text="
@@ -292,11 +315,13 @@ Participants who complete all workshop activities will receive a Certificate of 
     - **Positive correlation:** variables increase together.
     - **Negative correlation:** one increases while the other decreases.
 
-    - **Pearson's r** – The most common correlation coefficient for continuous variables.
+    - **Pearson's r** – The most common correlation coefficient for continuous, normally distributed variables.
+    - **Spearman's rho** and **Kendall's tau** – Rank-based correlations for skewed or ordinal data.
 
 - **Regression Analysis** – Predicts the value of a dependent variable based on one or more independent variables.
 
-    - **Simple Linear Regression** – Uses one predictor variable to predict an outcome.
+    - **Simple Linear Regression** – Uses one predictor variable to predict a numeric outcome.
+    - **Multiple Linear Regression** – Uses two or more predictors; each slope is adjusted for the others.
 
         - **Slope:** change in outcome for every one-unit increase in predictor.
         - **Intercept:** predicted outcome when the predictor is zero.
@@ -305,7 +330,8 @@ Participants who complete all workshop activities will receive a Certificate of 
     - **Logistic Regression** – Predicts binary outcomes (e.g., `yes/no`, `0/1`, `Disease/Healthy`) using continuous or categorical predictors.
 
         - **Odds Ratio:** how much the odds of the outcome change with a one-unit increase in the predictor.
-        - **onfusion Matrix:** table showing correct and incorrect predictions.
+        - **Crude vs Adjusted Odds Ratio:** from a model with one predictor vs a model with several predictors.
+        - **Confusion Matrix:** table showing correct and incorrect predictions.
         - **Accuracy:** proportion of correct predictions.
 " %}
 
@@ -332,7 +358,23 @@ Ready to begin your R journey? Let's dive into the fundamentals and start buildi
 {% include question.html header="Let's install R in your computer!" text="
 
 1. To **download R**, go to [https://cran.r-project.org/](https://cran.r-project.org/). Select your operating system (Windows, macOS, or Linux), download the installer, and follow the default installation steps.
-2. To **download Rstudio**, go to [https://posit.co/download/rstudio-desktop/](https://posit.co/download/rstudio-desktop/). RStudio provides an integrated development environment (IDE) that makes writing, running, and managing R code much easier.
+2. To **download RStudio**, go to [https://posit.co/download/rstudio-desktop/](https://posit.co/download/rstudio-desktop/). RStudio provides an integrated development environment (IDE) that makes writing, running, and managing R code much easier.
+3. To **install the packages** used in the workshop, open RStudio and run the code below in the **Console**. It downloads many packages and can take **10 to 20 minutes**, so please do it at home with a good internet connection.
+
+```r
+install.packages(c(\"tidyverse\", \"readxl\", \"reshape2\", \"patchwork\", \"pak\"))
+pak::pak(\"jllcalorio/pondeR\")
+```
+
+4. To **check** that everything works, run:
+
+```r
+library(tidyverse)
+library(pondeR)
+print(\"Hello, R!\")
+```
+
+If you see `[1] \"Hello, R!\"` without any error, you are ready.
 " %}
 
 ---

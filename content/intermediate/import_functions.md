@@ -202,14 +202,13 @@ You can organize your own reusable functions in a separate .R file and load them
 ```r
 # utils.R — A script you might create
 format_currency <- function(amount, currency = \"PHP\") {
-  # Format a number as currency.
-  formatC(amount, format = \"f\", digits = 2, big.mark = \",\") |>
-    paste(currency, x = currency, sep = \" \")
+  # Format a number as currency, e.g. PHP 1,234.50
+  paste(currency, formatC(amount, format = \"f\", digits = 2, big.mark = \",\"))
 }
 
 validate_email <- function(email) {
   # Basic email validation.
-  grepl(\"@\", email) & grepl(\"\\\\.\", sub(\".*@\", \"\", email))
+  grepl(\"@\", email) & grepl(\"\\.\", sub(\".*@\", \"\", email))
 }
 
 calculate_tip <- function(bill_amount, tip_percentage = 15) {
@@ -229,6 +228,10 @@ total <- bill + tip
 cat(sprintf(\"Bill:  PHP %.2f\n\", bill))    # Bill:  PHP 85.50
 cat(sprintf(\"Tip:   PHP %.2f\n\", tip))     # Tip:   PHP 15.39
 cat(sprintf(\"Total: PHP %.2f\n\", total))   # Total: PHP 100.89
+
+format_currency(1234.5)                     # \"PHP 1,234.50\"
+validate_email(\"juan@dmsf.edu.ph\")        # TRUE
+validate_email(\"juan.dmsf\")               # FALSE
 ```
 " %}
 

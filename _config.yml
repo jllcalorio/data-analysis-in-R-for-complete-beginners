@@ -12,23 +12,23 @@
 #
 # title appears in the header
 title: Data Analysis in R for Complete Beginners
-tagline: "DMSFI-CRD's R Workshop - Sometime in 2026"
+tagline: "DMSFI-CRD's R Workshop - 2027"
 # title-icon appears in the header to give some pizazz (leave blank for none)
 # choose from Bootstrap Icons in _includes/bootstrap-icons
 # find names on https://icons.getbootstrap.com/ (or look in "_includes/bootstrap-icons")
 # some options: code-slash file-code gear tools lightblub book bookmark-star
 title-icon: code-slash
 # description appears in sidebar footer
-description: "A workshop for complete beginners in R (a programming language) covering basics to data analysis."
+description: "A workshop for complete beginners in R (a programming language) covering the basics, data analysis, and statistical analysis with the pondeR package."
 # keywords for meta tags used by search engines
-keywords: "workshops, R, dmsf, crd, davao"
+keywords: "workshops, R, pondeR, statistics, biostatistics, dmsf, crd, davao"
 # image for meta tags, will appear when sharing link on social media
 featured-image: "/images/banner2.jpg"
 
 # author name, displayed in credits
 author: John Lennon L. Calorio
 # year or date published, displayed in sidebar
-publication_year: 2026
+publication_year: 2027
 # location of code, the full url to your github repository
 source-code: https://github.com/jllcalorio/data-analysis-in-R-for-complete-beginners
 # content license (typically "cc by-sa"), displayed in sidebar
@@ -83,6 +83,6 @@ defaults:
     values:
       layout: "lesson-content"
 # ignore stuff
-exclude: [README.md, LICENSE, assets/lib/README.md]
+exclude: [README.md, LICENSE, assets/lib/README.md, scripts, ponder_page_outputs.txt]
 # Build settings
 markdown: kramdown

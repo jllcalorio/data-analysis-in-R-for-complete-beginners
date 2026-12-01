@@ -75,12 +75,12 @@ average_bp                           # 125
 
 {% include question.html header="Variable Naming Rules" text="
 
-Must start with a letter or a dot (`.`) not followed by a number
-Can contain letters, numbers, underscores, and dots
-Case-sensitive (`name` and `Name` are different)
-Cannot use R reserved words (like `if`, `for`, `while`, `TRUE`, `FALSE`, `NULL`)
-Use lowercase letters with underscores (snake_case) for variable names
-Make names meaningful and specific to their purpose
+- Must start with a letter or a dot (`.`) not followed by a number
+- Can contain letters, numbers, underscores, and dots
+- Case-sensitive (`name` and `Name` are different)
+- Cannot use R reserved words (like `if`, `for`, `while`, `TRUE`, `FALSE`, `NULL`)
+- Use lowercase letters with underscores (snake_case) for variable names
+- Make names meaningful and specific to their purpose
 
 
 💡 **Pro tip:** In medical or research projects, use clear, descriptive names like `blood_glucose_level` or `patient_weight_kg`. This makes your code easier for colleagues or research assistants to understand.

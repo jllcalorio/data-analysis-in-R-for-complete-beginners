@@ -10,3 +10,6 @@ vendor/
 
 # Ignore mac files 
 .DS_Store
+
+# Output of scripts/run_ponder_pages.R
+ponder_page_outputs.txt

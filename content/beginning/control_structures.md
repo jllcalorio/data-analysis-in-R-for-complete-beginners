@@ -100,6 +100,7 @@ while (count < 5) {
 # Count is 1
 # Count is 2
 # Count is 3
+# Count is 4
 ```
 
 **`while` loop with a break condition**

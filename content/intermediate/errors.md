@@ -93,7 +93,7 @@ get_patient_age <- function(age_input) {
     if (is.na(age)) stop(\"Invalid input: age could not be converted to an integer.\")
     if (age < 0)    stop(\"Age cannot be negative.\")
 
-    birth_year <- 2025 - age
+    birth_year <- 2027 - age
     return(birth_year)
   },
   error = function(e) {
@@ -107,7 +107,7 @@ get_patient_age <- function(age_input) {
 }
 
 year <- get_patient_age(\"35\")
-if (!is.null(year)) cat(\"You were born in\", year, \"\n\") # You were born in 1990 
+if (!is.null(year)) cat(\"You were born in\", year, \"\n\") # You were born in 1992 
 
 get_patient_age(\"fever\")                                # Warning: NAs introduced by coercion 
                                                         # NULL
